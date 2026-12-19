@@ -5,8 +5,8 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 include(target_add_versioninfo)
 
-project(UnionPlugin
-	DESCRIPTION "Union plugin for Gothic Games"
+project(ItemHighlight
+	DESCRIPTION "Highlights items lying around the player (Gothic II NotR)"
 	VERSION 1.0.0.0
 )
 

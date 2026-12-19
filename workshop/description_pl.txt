@@ -1,0 +1,88 @@
+[h1]Item Highlight – podświetlanie przedmiotów[/h1]
+
+Nigdy więcej przeszukiwania każdego krzaka! [b]Item Highlight[/b] pokazuje nazwy wszystkich przedmiotów leżących na ziemi wokół Twojej postaci i rysuje pod nimi kolorowe kółka. Zioła w wysokiej trawie, złoto w ciemnej jaskini czy mikstura w kącie chaty – od razu widzisz, co i gdzie leży.
+
+[hr][/hr]
+
+[h2]Jak to działa[/h2]
+[list]
+[*]Wtyczka co klatkę sprawdza wszystkie przedmioty leżące w świecie gry w wybranym zasięgu od bohatera (domyślnie 15 m).
+[*]Nad każdym z nich wyświetla [b]nazwę[/b], [b]ilość[/b] (np. „Złoto x25”) i [b]odległość w metrach[/b] (np. „(4m)”).
+[*]Na ziemi wokół przedmiotu rysuje [b]kółko[/b] w kolorze jego kategorii.
+[*]Dalsze napisy są lekko przezroczyste, a bliższe rysowane na wierzchu, żeby nie zasłaniały się nawzajem.
+[*]Przedmiot, na który właśnie patrzysz, ma tylko kółko – jego nazwę i tak pokazuje gra.
+[*]Napisy znikają automatycznie, gdy otwierasz [b]ekwipunek[/b] albo prowadzisz [b]rozmowę[/b].
+[*]Pokazywane są tylko przedmioty leżące w świecie – nie przedmioty w skrzyniach ani w ekwipunku postaci.
+[/list]
+
+[h2]Kolory[/h2]
+[table]
+[tr][th]Kolor[/th][th]Rodzaj przedmiotów[/th][/tr]
+[tr][td]Pomarańczowy[/td][td]Broń biała, łuki, kusze, amunicja[/td][/tr]
+[tr][td]Niebieski[/td][td]Pancerze[/td][/tr]
+[tr][td]Różowy[/td][td]Mikstury[/td][/tr]
+[tr][td]Fioletowy[/td][td]Runy, zwoje, pierścienie, amulety[/td][/tr]
+[tr][td]Zielony[/td][td]Jedzenie i rośliny[/td][/tr]
+[tr][td]Beżowy[/td][td]Dokumenty, listy, mapy, książki[/td][/tr]
+[tr][td]Żółty[/td][td]Złoto i wszystko inne[/td][/tr]
+[/table]
+
+[hr][/hr]
+
+[h2]Sterowanie[/h2]
+[b]H[/b] – włącza i wyłącza podświetlanie w trakcie gry. Na ekranie pojawia się krótki komunikat „Podświetlanie przedmiotów: wł./wył.”. Stan jest zapamiętywany do następnego uruchomienia gry.
+Klawisz możesz zmienić w ustawieniach (patrz niżej).
+
+[h2]Ustawienia[/h2]
+Wszystkie opcje zmienisz w grze: [b]Menu główne → Opcje → Union → Item Highlight[/b]. Zmiany działają od razu po wyjściu z menu – bez ponownego uruchamiania gry.
+
+[table]
+[tr][th]Opcja[/th][th]Możliwe wartości[/th][th]Domyślnie[/th][th]Co robi[/th][/tr]
+[tr][td]Podświetlanie[/td][td]wł. / wył.[/td][td]wł.[/td][td]Główny włącznik wtyczki[/td][/tr]
+[tr][td]Zasięg[/td][td]5, 10, 15, 20, 25, 30 m[/td][td]15 m[/td][td]Jak daleko od bohatera szukać przedmiotów[/td][/tr]
+[tr][td]Pokaż odległość[/td][td]wł. / wył.[/td][td]wł.[/td][td]Dopisuje „(4m)” do nazwy[/td][/tr]
+[tr][td]Kółka na ziemi[/td][td]wł. / wył.[/td][td]wł.[/td][td]Rysuje kółko wokół przedmiotu[/td][/tr]
+[tr][td]Rozmiar kółek[/td][td]50%, 75%, 100%, 125%, 150%[/td][td]100%[/td][td]Wielkość kółek[/td][/tr]
+[tr][td]Rozmiar napisów[/td][td]50% – 100%[/td][td]80%[/td][td]Wielkość nazw względem zwykłej czcionki gry[/td][/tr]
+[tr][td]Klawisz wł./wył.[/td][td]H, J, K, U, Y, F6, F7, F8[/td][td]H[/td][td]Klawisz do włączania w grze[/td][/tr]
+[/table]
+
+[h3]Ustawienia zaawansowane (Gothic.ini)[/h3]
+Opcje są zapisywane w pliku [i]Gothic II\system\Gothic.ini[/i], w sekcji [b][ITEMHIGHLIGHT][/b]. Tylko tam można zmienić jedną dodatkową opcję:
+[list]
+[*][b]MaxLabels[/b] (domyślnie 40, zakres 1–200) – ile przedmiotów naraz może być oznaczonych. Gdy w zasięgu jest ich więcej, pokazywane są najbliższe.
+[/list]
+Pozostałe klucze w tej sekcji (Enabled, RadiusIdx, ShowDistance, Rings, RingSizeIdx, FontSizeIdx, ToggleKeyIdx) odpowiadają opcjom z menu – wygodniej zmieniać je w grze.
+
+[hr][/hr]
+
+[h2]Instalacja[/h2]
+[olist]
+[*]Zasubskrybuj [b]Union[/b] (wymagany – Steam zaproponuje go automatycznie) oraz [b]Item Highlight[/b].
+[*]Uruchom grę przez Steam. W launcherze Warsztatu zaznacz [b]Union[/b] i [b]Item Highlight[/b].
+[*]Kliknij Graj. Gotowe – napisy pojawią się po wczytaniu gry.
+[/olist]
+
+[h2]Wymagania i zgodność[/h2]
+[list]
+[*][b]Gothic II: Noc Kruka[/b] (wersja Steam)
+[*][b]Union[/b]
+[*]Przetestowane z rendererem [b]DX11 (GD3D11)[/b].
+[*]Nie zmienia skryptów, dialogów ani świata gry – działa z czystą grą, z istniejącymi zapisami i z innymi modami korzystającymi z Union (np. QuickLoot, zUtilities, wtyczki Hedina).
+[*]Można go włączyć i wyłączyć w dowolnym momencie – nic nie zapisuje się w save'ach.
+[*]Menu i komunikaty: polski, angielski, niemiecki, rosyjski (język bierze się z ustawień Union).
+[/list]
+
+[h2]Dobrze wiedzieć[/h2]
+[list]
+[*]Napisy i kółka są widoczne także [b]przez ściany i skały[/b] – to pomaga znaleźć przedmioty, ale w budynkach i jaskiniach możesz zobaczyć rzeczy z sąsiednich pomieszczeń. W razie potrzeby zmniejsz zasięg.
+[*]Wtyczka pokazuje [b]wszystkie[/b] leżące przedmioty, także te należące do innych postaci. Podniesienie cudzej rzeczy przy świadkach to nadal kradzież!
+[*]Jeśli napisy są za duże lub za małe, zmień [b]Rozmiar napisów[/b] w menu.
+[/list]
+
+[h2]Problemy?[/h2]
+[list]
+[*][b]Nic się nie wyświetla[/b] – sprawdź, czy w launcherze zaznaczony jest Union, a w grze włączone Podświetlanie (klawisz H).
+[*][b]Gra nie startuje[/b] – wyłącz mod w launcherze i napisz w komentarzach, z jakimi innymi modami grasz.
+[/list]
+Uwagi i pomysły chętnie przeczytam w komentarzach!

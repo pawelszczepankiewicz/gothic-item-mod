@@ -13,3 +13,11 @@
 # Build directories
 
 /out/
+# Third-party reference files (other authors' plugins) - do not redistribute
+/reference/
+
+# Build output packed for the Workshop (rebuild with build.ps1)
+/workshop/content/
+
+# Raw in-game screenshots (large)
+/workshop/screenshots/

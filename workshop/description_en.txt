@@ -1,0 +1,88 @@
+[h1]Item Highlight[/h1]
+
+No more searching every bush! [b]Item Highlight[/b] shows the names of all items lying on the ground around your character and draws coloured rings beneath them. Herbs in tall grass, gold in a dark cave, a potion in the corner of a hut – you see right away what is lying where.
+
+[hr][/hr]
+
+[h2]How it works[/h2]
+[list]
+[*]Every frame the plugin looks at all items lying in the game world within the chosen range of the hero (15 m by default).
+[*]Above each of them it shows the [b]name[/b], the [b]amount[/b] (e.g. “Gold x25”) and the [b]distance in metres[/b] (e.g. “(4m)”).
+[*]It draws a [b]ring[/b] on the ground around the item in the colour of its category.
+[*]Labels further away are slightly transparent and nearer ones are drawn on top, so they do not cover each other.
+[*]The item you are currently looking at only gets a ring – the game already shows its name.
+[*]Labels hide automatically while the [b]inventory[/b] is open and during [b]dialogues[/b].
+[*]Only items lying in the world are shown – not items in chests or in characters' inventories.
+[/list]
+
+[h2]Colours[/h2]
+[table]
+[tr][th]Colour[/th][th]Item type[/th][/tr]
+[tr][td]Orange[/td][td]Melee weapons, bows, crossbows, ammunition[/td][/tr]
+[tr][td]Blue[/td][td]Armour[/td][/tr]
+[tr][td]Pink[/td][td]Potions[/td][/tr]
+[tr][td]Purple[/td][td]Runes, scrolls, rings, amulets[/td][/tr]
+[tr][td]Green[/td][td]Food and plants[/td][/tr]
+[tr][td]Beige[/td][td]Documents, letters, maps, books[/td][/tr]
+[tr][td]Yellow[/td][td]Gold and everything else[/td][/tr]
+[/table]
+
+[hr][/hr]
+
+[h2]Controls[/h2]
+[b]H[/b] – turns highlighting on and off during play. A short message “Item Highlight: on/off” appears on screen. The state is remembered for the next session.
+The key can be changed in the settings (see below).
+
+[h2]Settings[/h2]
+All options can be changed in game: [b]Main menu → Options → Union → Item Highlight[/b]. Changes apply as soon as you leave the menu – no restart needed.
+
+[table]
+[tr][th]Option[/th][th]Values[/th][th]Default[/th][th]What it does[/th][/tr]
+[tr][td]Highlighting[/td][td]on / off[/td][td]on[/td][td]Main switch of the plugin[/td][/tr]
+[tr][td]Radius[/td][td]5, 10, 15, 20, 25, 30 m[/td][td]15 m[/td][td]How far from the hero items are shown[/td][/tr]
+[tr][td]Show distance[/td][td]on / off[/td][td]on[/td][td]Adds “(4m)” to the name[/td][/tr]
+[tr][td]Rings on the ground[/td][td]on / off[/td][td]on[/td][td]Draws a ring around each item[/td][/tr]
+[tr][td]Ring size[/td][td]50%, 75%, 100%, 125%, 150%[/td][td]100%[/td][td]Size of the rings[/td][/tr]
+[tr][td]Text size[/td][td]50% – 100%[/td][td]80%[/td][td]Size of the names relative to the normal game font[/td][/tr]
+[tr][td]Toggle key[/td][td]H, J, K, U, Y, F6, F7, F8[/td][td]H[/td][td]Key that turns highlighting on/off in game[/td][/tr]
+[/table]
+
+[h3]Advanced settings (Gothic.ini)[/h3]
+Options are stored in [i]Gothic II\system\Gothic.ini[/i], section [b][ITEMHIGHLIGHT][/b]. One extra option is only available there:
+[list]
+[*][b]MaxLabels[/b] (default 40, range 1–200) – how many items can be marked at once. If more are in range, the nearest ones are shown.
+[/list]
+The other keys in that section (Enabled, RadiusIdx, ShowDistance, Rings, RingSizeIdx, FontSizeIdx, ToggleKeyIdx) match the menu options – it is easier to change them in game.
+
+[hr][/hr]
+
+[h2]Installation[/h2]
+[olist]
+[*]Subscribe to [b]Union[/b] (required – Steam will offer it automatically) and [b]Item Highlight[/b].
+[*]Start the game through Steam. In the Workshop launcher enable [b]Union[/b] and [b]Item Highlight[/b].
+[*]Click Play. Done – labels appear once a game is loaded.
+[/olist]
+
+[h2]Requirements and compatibility[/h2]
+[list]
+[*][b]Gothic II: Night of the Raven[/b] (Steam version)
+[*][b]Union[/b]
+[*]Tested with the [b]DX11 renderer (GD3D11)[/b].
+[*]Does not change scripts, dialogues or the game world – works with the vanilla game, existing saves and other Union-based mods (e.g. QuickLoot, zUtilities, Hedin's plugins).
+[*]Can be enabled or disabled at any time – nothing is stored in save games.
+[*]Menu and messages: English, Polish, German, Russian (taken from the Union language setting).
+[/list]
+
+[h2]Good to know[/h2]
+[list]
+[*]Labels and rings are visible [b]through walls and rocks[/b] – this helps to find items, but inside buildings and caves you may see things from neighbouring rooms. Lower the radius if needed.
+[*]The plugin shows [b]all[/b] items lying around, including those owned by other characters. Taking someone else's things in front of witnesses is still theft!
+[*]If the labels are too big or too small, change [b]Text size[/b] in the menu.
+[/list]
+
+[h2]Problems?[/h2]
+[list]
+[*][b]Nothing is shown[/b] – check that Union is enabled in the launcher and that Highlighting is on in game (key H).
+[*][b]The game does not start[/b] – disable the mod in the launcher and tell me in the comments which other mods you use.
+[/list]
+Feedback and ideas are welcome in the comments!
