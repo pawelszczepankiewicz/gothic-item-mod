@@ -1,83 +1,82 @@
-# Introduction
+# Item Highlight – Gothic II: Night of the Raven
 
-This project serves as a starting point for creating a union plugin for the following Gothic games:
-- [Gothic I](https://gothic.fandom.com/wiki/Gothic_1)
-- [Gothic Sequel](https://gothic.fandom.com/wiki/Gothic_Sequel)
-- [Gothic II](https://en.wikipedia.org/wiki/Gothic_II)
-- [Gothic II Night of The Raven](https://en.wikipedia.org/wiki/Gothic_II:_Night_of_the_Raven).
+A [Union](https://gothic-modding-community.github.io/gmc/zengin/union/) plugin that shows the names of items lying on the ground around the player and draws a coloured ring beneath each of them.
 
-It provides a preconfigured base code designed to simplify the development process and help you focus on building new features for your plugin.
+**Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3859094333
 
-# Requirements
+![Preview](workshop/preview.jpg)
 
-Before you start making your own plugin, you need to install some software first, here's a full list of things that you'll need to install to be able to build the union plugin:
-- [git](https://git-scm.com/) **Required** for version control and to clone the project repository
-- [CMake](https://cmake.org/) **Optional** if you plan to use Visual Studio
-- [Visual Studio](https://visualstudio.microsoft.com/pl/) **Essential** for compiling the plugin using the MSVC toolset  
-	(make sure to install **C++ Workload** and **CMake Tools for Visual Studio**)
+## Features
 
-The Union plugin requires the MSVC toolset for compatibility, so alternative toolchains like MinGW are not supported.
+- Name, amount and distance above every item within range (5–30 m), e.g. `Gold x25 (4m)`
+- Ring on the ground around each item
+- Colours by category: weapons/ammo (orange), armour (blue), potions (pink), runes/scrolls/jewellery (purple), food/plants (green), documents (beige), gold and the rest (yellow)
+- Far labels fade, near ones are drawn on top; closest items win when there are too many
+- Hidden in the inventory and during dialogues; the focused item only gets a ring
+- Toggle in game with a key (H by default)
+- Settings menu in game: **Options → Union → Item Highlight**
+- Menu and messages in English, Polish, German and Russian
+- Tested with the DX11 renderer (GD3D11)
 
-# Fetching the source code
+## Settings
 
-1. Make sure to clone the your project repository recursively (to fetch all of the [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)).  
-2. You can achieve this by typing this command in your terminal: 
-```git 
-git clone --recursive URL_TO_YOUR_REPO
+Changed in the in-game menu and stored in `Gothic II\system\Gothic.ini`, section `[ITEMHIGHLIGHT]`:
+
+| Key | Values | Default |
+|---|---|---|
+| `Enabled` | 0 / 1 | 1 |
+| `RadiusIdx` | 5, 10, 15, 20, 25, 30 m (index 0–5) | 2 (15 m) |
+| `ShowDistance` | 0 / 1 | 1 |
+| `Rings` | 0 / 1 | 1 |
+| `RingSizeIdx` | 50, 75, 100, 125, 150 % (index 0–4) | 2 (100 %) |
+| `FontSizeIdx` | 50, 60, 70, 80, 90, 100 % (index 0–5) | 3 (80 %) |
+| `ToggleKeyIdx` | H, J, K, U, Y, F6, F7, F8 (index 0–7) | 0 (H) |
+| `MaxLabels` | 1–200 (ini only) | 40 |
+
+## Installation (players)
+
+1. Subscribe to **Union** and **Item Highlight** on the Steam Workshop.
+2. Start the game through Steam and enable both in the Workshop launcher.
+
+Manual install: copy `ItemHighlight.vdf` to `Gothic II\Data\` and start the game with Union.
+
+## Building
+
+Requirements: Windows, Visual Studio 2022 (or Build Tools) with the C++ x86 toolset and CMake, Git.
+
+```powershell
+git clone --recursive https://github.com/pawelszczepankiewicz/gothic-item-mod.git
+cd gothic-item-mod
+.\build.ps1            # builds G2A-Release and packs workshop\content\Data\ItemHighlight.vdf
+.\build.ps1 -Install   # also copies the VDF into the game's Data folder for testing
 ```
 
-# Configuration
+`build.ps1` assumes the game in `E:\SteamLibrary\steamapps\common\Gothic II` – pass `-GameDir` to change it.
 
-All of the plugin configuration is located in **REPO_ROOT/CMakeLists.txt**.  
-Some of the common things that you should propably change are:
-- **project name** (this is also setting the name of your plugin dll)  
-	default value is **UnionPlugin**
-- **project version**  
-	default value is **1.0.0.0**
+The VDF contains `SYSTEM\AUTORUN\ITEMHIGHLIGHT.DLL` (loaded by Union) and `SYSTEM\AUTORUN\ITEMHIGHLIGHT.D` (settings menu, loaded by zParserExtender). It must be an **uncompressed** volume – see `tools/Pack-Vdf.ps1` and `CLAUDE.md` for the format details that matter.
 
-# Building
+## Project layout
 
-Follow the steps below to compile the plugin:
+| Path | Contents |
+|---|---|
+| `src/Plugin.hpp` | Plugin code: settings, rendering, engine hooks |
+| `menu/ItemHighlight.d` | In-game settings menu (Daedalus, UTF-8 without BOM) |
+| `build.ps1` | Build + pack (+ install) |
+| `tools/Pack-Vdf.ps1` | Packs files into a Gothic VDF volume |
+| `tools/Capture-OnKey.ps1` | Saves screenshots on Page Down (for Workshop images) |
+| `workshop/` | Workshop descriptions (BBCode, EN/PL), preview image, `update.bat` |
+| `dependencies/union/` | union-api and gothic-api (git submodules) |
 
-## Step 1: Open the Project in Visual Studio
+## Publishing an update
 
-1. Navigate to the root directory of your repository.
-2. Right-click on the folder's content (without selecting any files or subfolders).
-3. Select **Open with Visual Studio** from the context menu.
+```bat
+.\build.ps1
+workshop\update.bat "What changed"
+```
 
-## Step 2: Choose a Configuration
+Uploads go through `GothicSteamWorkshopUploader.exe` from the game's `launcher` folder.
 
-1. In Visual Studio, locate the Solution Configurations dropdown menu in the top toolbar.
-2. Select the desired configuration for your build
+## Credits
 
-## Step 3: Pick the Startup Project
-
-1. In Visual Studio, locate the Solution Startup Item dropdown menu in the top toolbar.
-2. Select your plugin from dropdown list
-
-### Step 4: Build the plugin
-
-1. Once everything is configured, click **Build Solution** (or press **Ctrl+Shift+B**).
-2. If you've configured everything correctly, the build process should complete successfully.
-
-# Plugin installation
-
-Once the plugin has been compiled successfully, you can tell the game to load it during startup by placing it in `System/autorun` subdirectory.
-
-To do that copy the plugin:  
-**from**: `REPO_ROOT/out/build/YOUR_CONFIGURATION/YOUR_PROJECT_NAME.dll`  
-**to**: `GAME_ROOT/System/autorun/`
-
-You can also create a symbolic link for your dll in `System/autorun` subdirectory, that way you won't be forced to copy the plugin dll each time while you compile a new version of your plugin.  
-On Windows you can use [Link Shell Extension](https://schinagl.priv.at/nt/hardlinkshellext/linkshellextension.html) that allows you to create symlinks from file context menu.
-
-# Publishing plugin
-
-This project provides [github action](https://github.com/features/actions) for compiling and releasing a new version of your plugin via github.  
-
-Before you publish a new release, make sure to set a new version in **CMakeLists.txt**, and document your changes in **CHANGELOG.md** file. I recommend updating your changelog file regularly during the development of your plugin, to not forget about adding this later.
-
-To publish a new version of your plugin you just need to create a new [github release](https://github.com/Patrix9999/union-plugin-template/releases).  
-I recommend naming your release by using your plugin version.
-
-And that's it, when plugin will be built successfully it will automatically be added as release asset to the newest release. By default CI/CD script is using the **MP-Release** configuration, depending on your plugin requirements you might want to change this, to match your plugin supported platform(s).
+- [Union API](https://gitlab.com/union-framework/union-api) and [Gothic API](https://gitlab.com/union-framework/gothic-api) by the Union team
+- Project template: [union-plugin-template](https://github.com/gothicuef/union-plugin-template)
